@@ -244,6 +244,10 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Strategy         | Crop strategy and maturity planning workflows                          | [`strategy/INDEX.md`](strategy/INDEX.md)                 |
 | Weather          | NASA POWER weather ingestion and downstream weather analysis           | [`weather/INDEX.md`](weather/INDEX.md)                   |
 
+### EDA Subskills
+
+- **`assignment-2-eda`** at [`eda/assignment-2-eda/`](eda/assignment-2-eda/) — cross-grower field-level EDA for Nebraska, Iowa, and Illinois growers (30 fields). Generates boundary area plots, CDL crop composition/diversity/rotation charts, weather climatology and GDD accumulation plots, GDD-vs-yield and precip-vs-yield scatter analyses using peak NDVI as a yield proxy, cumulative precipitation and GDD line charts, and a geospatial field-locations map. Produces a standalone HTML report. Run via `src/run.py`. Outputs land at `$DATA_PIPELINE_DATA_ROOT/data-pipeline/eda/assignment-2/`.
+
 ## Typical Workflow
 
 ```mermaid

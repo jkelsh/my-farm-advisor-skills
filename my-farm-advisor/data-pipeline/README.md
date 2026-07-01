@@ -14,12 +14,12 @@ cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/ingest/bootstrap_farm_from_county.py \
   --state-fips 17 \
-  --county-name DeKalb \
-  --count 5 \
+  --county-name Iroquois \
+  --count 10 \
   --seed 77 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
-  --farm-name "DeKalb Demo Farm" \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
+  --farm-name "Illinois Main Farm" \
   --run-pipeline \
   --force
 ```
@@ -31,10 +31,10 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd my-farm-advisor/data-pipeline
 ./scripts/install.sh \
   --prepare-shared-data \
-  --seed-grower-slug acme-grower \
-  --seed-state Illinois \
-  --seed-field-count 12 \
-  --seed-farm-name "Acme Illinois Farm"
+  --seed-grower-slug ia-grower \
+  --seed-state Iowa \
+  --seed-field-count 10 \
+  --seed-farm-name "Iowa Main Farm"
 ```
 
 That command installs the runtime source and venv, builds shared geoadmin L0/L1/L2 payloads, shared NASA POWER county weather, GDD, annual corn RM, annual soybean MG, five-year FIPS-average corn RM and soybean MG datasets, and last-five-year CONUS CDL rasters. It then selects a top-crop county in the requested state, samples the requested number of OSM fields, and runs the full farm pipeline so derived tables, field weather, real DEM terrain, soil outputs, CDL history, satellite/NDVI products, reports, cards, posters, and HTML/Markdown farm reports are generated automatically. The generated farm and field reports do not integrate terrain metrics in this change.
@@ -46,10 +46,10 @@ cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/farm_dashboard.py create \
   --prepare-shared-data \
-  --grower-slug acme-grower \
-  --state Illinois \
-  --field-count 12 \
-  --farm-name "Acme Illinois Farm"
+  --grower-slug ia-grower \
+  --state Iowa \
+  --field-count 10 \
+  --farm-name "Iowa Main Farm"
 ```
 
 `DATA_PIPELINE_DATA_ROOT` is required. Set it to an absolute writable path outside the skill checkout before running the installer or any pipeline entrypoint. There is no implicit fallback to a platform workspace path or to a checkout-local `data/` directory.
@@ -76,9 +76,9 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/run_farm_pipeline.py \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
-  --farm-name "DeKalb Demo Farm" \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
+  --farm-name "Illinois Main Farm" \
   --weather-backend zarr \
   --weather-start-year 2021 \
   --weather-end-year 2025 \

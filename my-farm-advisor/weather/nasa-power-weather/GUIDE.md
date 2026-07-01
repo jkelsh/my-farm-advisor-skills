@@ -73,9 +73,9 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/run_farm_pipeline.py \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
-  --farm-name "DeKalb Demo Farm" \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
+  --farm-name "Illinois Main Farm" \
   --weather-backend zarr \
   --weather-start-year 2021 \
   --weather-end-year 2025 \
