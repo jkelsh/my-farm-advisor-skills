@@ -83,12 +83,16 @@ def _build_field_list(grower_slug: str, farms: list[dict]) -> list[dict]:
         gdf = farm["gdf"]
         if "field_id" not in gdf.columns:
             continue
-        for _, row in gdf.iterrows():
+        projected = gdf.to_crs("EPSG:5070")
+        for idx, row in gdf.iterrows():
+            area_acres = float(row.get("area_acres", 0))
+            if area_acres < 0.5:
+                area_acres = projected.loc[idx].geometry.area / 4046.8564224
             fields.append({
                 "grower_slug": grower_slug,
                 "farm_slug": farm["farm_slug"],
                 "field_id": str(row.get("field_id", "")),
-                "area_acres": float(row.get("area_acres", 0)),
+                "area_acres": area_acres,
                 "county_name": str(row.get("county_name", "")),
                 "crop_name": str(row.get("crop_name", "")),
             })

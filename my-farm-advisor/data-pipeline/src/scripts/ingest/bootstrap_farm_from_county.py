@@ -97,12 +97,13 @@ def _load_target_county(state_fips: str, county_name: str) -> gpd.GeoDataFrame:
     return exact.iloc[[0]].copy()
 
 
-def _query_overpass_bbox(bbox: tuple[float, float, float, float]) -> dict:
+def _query_overpass_bbox(bbox: tuple[float, float, float, float], *, irrigated_only: bool = False) -> dict:
     south, west, north, east = bbox
+    tag_filter = '["irrigated"="yes"]' if irrigated_only else ""
     query = f"""
     [out:json][timeout:180];
     (
-      way["landuse"~"farmland|orchard|vineyard|meadow"]({south},{west},{north},{east});
+      way["landuse"~"farmland|orchard|vineyard|meadow"]{tag_filter}({south},{west},{north},{east});
     );
     out geom;
     """
@@ -285,6 +286,9 @@ def main() -> None:
     parser.add_argument("--farm-slug", required=True)
     parser.add_argument("--farm-name", required=True)
     parser.add_argument(
+        "--irrigated", action="store_true", help="Only select fields tagged irrigated=yes in OSM"
+    )
+    parser.add_argument(
         "--append", action="store_true", help="Append sampled fields to existing farm"
     )
     parser.add_argument(
@@ -315,7 +319,7 @@ def main() -> None:
     bounds = county.total_bounds
     bbox = (float(bounds[1]), float(bounds[0]), float(bounds[3]), float(bounds[2]))
 
-    payload = _query_overpass_bbox(bbox)
+    payload = _query_overpass_bbox(bbox, irrigated_only=args.irrigated)
     fields = _osm_elements_to_fields(
         elements=payload.get("elements", []),
         county_geom=county_geom,

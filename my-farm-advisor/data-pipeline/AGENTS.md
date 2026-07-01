@@ -40,10 +40,10 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd my-farm-advisor/data-pipeline
 ./scripts/install.sh \
   --prepare-shared-data \
-  --seed-grower-slug acme-grower \
-  --seed-state Illinois \
-  --seed-field-count 12 \
-  --seed-farm-name "Acme Illinois Farm"
+  --seed-grower-slug ia-grower \
+  --seed-state Iowa \
+  --seed-field-count 10 \
+  --seed-farm-name "Iowa Main Farm"
 ```
 
 Use this pattern when the user asks to initialize the data-pipeline and seed X fields for a grower in a specified state. The seeded farm slug and farm name can be omitted; `farm_dashboard.py create` derives stable defaults from grower and state. Because this path runs the full farm pipeline after seeding boundaries, derived tables, field weather, soil outputs, CDL history, satellite/NDVI products, reports, cards, posters, and HTML/Markdown farm reports should generate automatically.
@@ -87,9 +87,9 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/run_farm_pipeline.py \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
-  --farm-name "DeKalb Demo Farm" \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
+  --farm-name "Illinois Main Farm" \
   --weather-backend zarr \
   --weather-start-year 2021 \
   --weather-end-year 2025 \
@@ -130,8 +130,8 @@ export DATA_PIPELINE_DATA_ROOT=/absolute/path/to/my-farm-advisor-runtime
 cd "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/src"
 "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" \
   scripts/run_farm_pipeline.py \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --weather-backend api \
   --force
 ```
