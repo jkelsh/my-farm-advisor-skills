@@ -246,6 +246,28 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 
 - **`assignment-2-eda`** at [`eda/assignment-2-eda/`](eda/assignment-2-eda/) — cross-grower field-level EDA for Nebraska, Iowa, and Illinois growers (30 fields). Generates boundary area plots, CDL crop composition/diversity/rotation charts, weather climatology and GDD accumulation plots, GDD-vs-yield and precip-vs-yield scatter analyses using peak NDVI as a yield proxy, cumulative precipitation and GDD line charts, and a geospatial field-locations map. Produces a standalone HTML report. Run via `src/run.py`. Outputs land at `$DATA_PIPELINE_DATA_ROOT/data-pipeline/eda/assignment-2/`.
 
+### Field Dashboard
+
+- **Skill**: [`eda/field-dashboard/`](eda/field-dashboard/) — generates a self-contained Bokeh HTML dashboard per field with five panels: NDVI Time Series, Daily Precipitation, Temperature, Growing Degree Days, and Disease Risk Factors.
+- **Input files** from the data-pipeline runtime:
+  - `{RUNTIME_BASE}/growers/{grower}/farms/{farm}/fields/{field_id}/boundary/field_boundary.geojson`
+  - Per-field cached data under `{DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-dashboard/cache/`: `ndvi_{field_id}.csv`, `weather_{field_id}.csv`, `cdl_{field_id}.csv`
+- **Weather metrics calculated**: T2M (mean temp), T2M_MAX, T2M_MIN, PRECTOTCORR (daily precipitation), GDD (base 10°C, cap 30°C), cumulative GDD, cumulative precipitation, relative humidity (RH2M), disease risk periods (RH2M > 80% and T2M 15–30°C).
+- **Dashboard output path** (relative to data-pipeline runtime): `growers/{grower}/farms/{farm}/fields/{field_id}/derived/reports/{field_id}_dashboard.html`
+- **How to rerun**:
+  ```bash
+  export DATA_PIPELINE_DATA_ROOT=/path/to/my-farm-advisor-runtime
+  cd eda/field-dashboard
+  uv run python src/run.py --grower-slug ne-grower --farm-slug ne-grower-nebraska --field-id <field_id>
+  ```
+  Use `--crop soybeans` for soybean GDD milestones, `--force` to redownload cached data, `--field-ids` to target multiple fields.
+- **Known data limitations**:
+  - NDVI depends on clear-sky Sentinel-2 scenes; prolonged cloud cover may produce gaps, and `COPERNICUS_USERNAME`/`COPERNICUS_PASSWORD` must be set for download.
+  - NASA POWER data is grid-cell reanalysis (~0.5° × 0.625°), not on-field measurements.
+  - GDD milestones require CDL crop labels; fields without CDL coverage will not generate milestone annotations.
+  - CDL data is US-only and updated annually (typically February for the prior year).
+  - Disease risk is a heuristic based on temperature and humidity thresholds only — no pathogen-specific modelling.
+
 ## Typical Workflow
 
 ```mermaid

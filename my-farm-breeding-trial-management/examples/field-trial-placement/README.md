@@ -26,8 +26,8 @@ All placements pass three binary validation tests:
 python run_placement.py \
   --field-boundaries path/to/fields.geojson \
   --field-id osm-1396477761 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --varieties P1185AM,DKC64-69,P1366AM,DKC68-26,P1197AM,DKC62-53 \
   --blocks 4 \
   --maximize
@@ -39,8 +39,8 @@ python run_placement.py \
 python run_placement.py \
   --field-boundaries path/to/fields.geojson \
   --field-id osm-1396477761 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --varieties A,B,C,D,E,F \
   --blocks 4 \
   --trial-acres 5.0
@@ -52,8 +52,8 @@ python run_placement.py \
 python run_placement.py \
   --field-boundaries path/to/fields.geojson \
   --field-id osm-1396477761 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --varieties A,B,C,D,E,F \
   --blocks 4 \
   --plot-width-m 15 \
@@ -66,8 +66,8 @@ python run_placement.py \
 python run_placement.py \
   --field-boundaries path/to/fields.geojson \
   --field-id osm-1396477761 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --varieties A,B,C,D,E,F \
   --blocks 4 \
   --maximize \
@@ -134,14 +134,14 @@ Every placement is validated:
 
 ```bash
 # 1. Run R2 pipeline
-python run_farm_pipeline.py --grower-slug il-dekalb-grower --farm-slug dekalb-demo-farm
+python run_farm_pipeline.py --grower-slug il-grower --farm-slug il-grower-illinois
 
 # 2. Run trial placement (maximize)
 python run_placement.py \
-  --field-boundaries data/my-farm-advisor/growers/il-dekalb-grower/farms/dekalb-demo-farm/boundary/field_boundaries.geojson \
+  --field-boundaries data/my-farm-advisor/growers/il-grower/farms/il-grower-illinois/boundary/field_boundaries.geojson \
   --field-id osm-1396477761 \
-  --grower-slug il-dekalb-grower \
-  --farm-slug dekalb-demo-farm \
+  --grower-slug il-grower \
+  --farm-slug il-grower-illinois \
   --varieties P1185AM,DKC64-69,P1366AM,DKC68-26,P1197AM,DKC62-53 \
   --blocks 4 \
   --maximize
